@@ -16,7 +16,7 @@ logging.basicConfig(level=logging.INFO)
 logger = logging.getLogger(__name__)
 
 # Configuration CORS
-CORS(app, origins=[os.getenv('FRONTEND_URL', 'http://localhost:3000')])
+CORS(app, resources={r"/api/*": {"origins": "*"}})
 
 # Configuration
 PORT = int(os.getenv('PORT', 5000))
